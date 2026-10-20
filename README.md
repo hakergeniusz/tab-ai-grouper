@@ -75,3 +75,7 @@ bun /tmp/ai-agent/tests/run-tests.js
 ## Privacy
 
 Only the fields you see in *Extra instructions for the model* context are sent: `id`, `title`, `host`, `url` per tab. No cookies, no page text, no browsing history outside the tabs being grouped. Use a local endpoint if you do not want titles leaving the machine.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
