@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+.env.local*
+secrets.*
+secret.*
+*.key
+*.pem
+*.pub
+*.secret
+*.enc
+*.p12
+*.jks
+id_*
+.ssh/
+.npmrc
+.aws/credentials
+.gcp/
+*service-account*.json
+
+# Build / noise
+node_modules/
+__pycache__/
+dist/
+build/
+.next/
+target/
+vendor/
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+
+# Local packaging artifacts
+*.zip
+*.crx
+*.pem

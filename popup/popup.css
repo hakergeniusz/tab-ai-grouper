@@ -1,0 +1,89 @@
+:root {
+  color-scheme: dark;
+  --bg: #14161c;
+  --panel: #1c1f28;
+  --line: #2b3040;
+  --text: #e7e9f0;
+  --muted: #949bb0;
+  --accent: #6d8bff;
+  --ok: #4ade80;
+  --err: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 340px;
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 11px; }
+
+.head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.head-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.head-text strong { font-size: 13px; }
+.head-text .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 3px 7px;
+}
+.icon-btn:hover { background: var(--panel); }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+button {
+  font: inherit;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: progress; }
+button.primary { grid-column: 1 / -1; background: var(--accent); border-color: var(--accent); color: #0b0d14; font-weight: 600; }
+button.ghost { background: transparent; }
+
+.row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; }
+
+.status {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  font-size: 12px;
+  word-break: break-word;
+}
+.status.error { border-left-color: var(--err); color: #ffd7d7; }
+.status.ok { border-left-color: var(--ok); }
+
+.report { margin-top: 10px; max-height: 190px; overflow: auto; }
+.group-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: var(--panel);
+}
+.swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count { font-size: 11px; color: var(--muted); }

@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --bg: #11131a;
+  --panel: #1a1d26;
+  --line: #2b3040;
+  --text: #e7e9f0;
+  --muted: #949bb0;
+  --accent: #6d8bff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+main { max-width: 860px; margin: 0 auto; }
+
+h1 { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 0 0 20px; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 12px; }
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid .wide { grid-column: 1 / -1; }
+
+label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+label > span { color: var(--muted); font-size: 12px; }
+label em { font-style: normal; opacity: 0.7; }
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #10131a;
+  color: var(--text);
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent); }
+
+.check { flex-direction: row; align-items: center; gap: 8px; margin-top: 12px; color: var(--text); font-size: 13px; }
+.check input { width: auto; }
+
+code { background: #10131a; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+.row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+
+button {
+  font: inherit;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #10131a;
+  color: var(--text);
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #0b0d14; font-weight: 600; }
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 12px 0;
+}

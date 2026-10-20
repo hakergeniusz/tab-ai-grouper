@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab AI Grouper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <img src="../icons/icon32.png" alt="" width="22" height="22" />
+      <div class="head-text">
+        <strong>Tab AI Grouper</strong>
+        <span id="endpoint" class="muted">loading…</span>
+      </div>
+      <button id="options" class="icon-btn" title="Options">⚙</button>
+    </header>
+
+    <div id="status" class="status hidden"></div>
+
+    <div class="actions">
+      <button id="group" class="primary">Group tabs with AI</button>
+      <button id="preview">Preview plan</button>
+      <button id="ungroup">Ungroup all</button>
+      <button id="collapse" class="ghost">Collapse groups</button>
+    </div>
+
+    <label class="row">
+      <input type="checkbox" id="dryRun" />
+      <span>Preview only (never apply)</span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="scopeAll" />
+      <span>Group tabs in all windows</span>
+    </label>
+
+    <div id="report" class="report hidden"></div>
+
+    <footer class="foot muted">
+      <span id="lastRun"></span>
+      <span>Alt+Shift+G group · Alt+Shift+U ungroup</span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

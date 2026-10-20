@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab AI Grouper — Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1><img src="../icons/icon48.png" alt="" width="28" height="28" /> Tab AI Grouper</h1>
+
+      <section>
+        <h2>Endpoint (any OpenAI-compatible API)</h2>
+        <div class="grid">
+          <label>
+            <span>Full endpoint URL <em>(optional, overrides base)</em></span>
+            <input id="endpointUrl" type="text" placeholder="https://host/v1/chat/completions" />
+          </label>
+          <label>
+            <span>Base URL</span>
+            <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label>
+            <span>API key <em>(leave empty for local servers)</em></span>
+            <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" />
+          </label>
+          <label>
+            <span>Auth header</span>
+            <select id="auth">
+              <option value="bearer">Authorization: Bearer</option>
+              <option value="x-api-key">x-api-key</option>
+              <option value="none">No auth header</option>
+            </select>
+          </label>
+          <label>
+            <span>Model</span>
+            <input id="model" type="text" placeholder="gpt-4o-mini" />
+          </label>
+          <label>
+            <span>Timeout (seconds)</span>
+            <input id="timeoutSec" type="number" min="5" step="5" />
+          </label>
+          <label class="wide">
+            <span>Extra headers (JSON object)</span>
+            <input id="customHeaders" type="text" placeholder='{"HTTP-Referer":"my-app"}' />
+          </label>
+        </div>
+        <label class="check"><input id="autoV1" type="checkbox" /> Append <code>/v1</code> when base URL has no version segment</label>
+        <label class="check"><input id="jsonMode" type="checkbox" /> Request JSON mode <code>(response_format: json_object)</code></label>
+        <div class="grid">
+          <label>
+            <span>Temperature</span>
+            <input id="temperature" type="number" step="0.1" min="0" max="2" />
+          </label>
+          <label>
+            <span>Max tokens</span>
+            <input id="maxTokens" type="number" step="100" min="0" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="test">Test connection</button>
+          <span id="testResult" class="muted"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>What to group</h2>
+        <div class="grid">
+          <label>
+            <span>Scope</span>
+            <select id="scope">
+              <option value="window">Current window</option>
+              <option value="all">All windows</option>
+            </select>
+          </label>
+          <label>
+            <span>Language of group names</span>
+            <input id="language" type="text" placeholder="auto" />
+          </label>
+          <label>
+            <span>Tabs per request</span>
+            <input id="chunkSize" type="number" min="5" max="200" />
+          </label>
+          <label>
+            <span>Max title length</span>
+            <input id="maxTitleLength" type="number" min="20" max="300" />
+          </label>
+          <label class="wide">
+            <span>Skip URLs starting with (comma separated)</span>
+            <input id="skipPatterns" type="text" />
+          </label>
+          <label class="wide">
+            <span>Extra instructions for the model</span>
+            <textarea id="instruction" rows="3" placeholder="Prefer project names over generic categories."></textarea>
+          </label>
+        </div>
+        <label class="check"><input id="includePinned" type="checkbox" /> Include pinned tabs</label>
+        <label class="check"><input id="skipGrouped" type="checkbox" /> Only group tabs that are not in a group yet</label>
+        <label class="check"><input id="emoji" type="checkbox" /> Ask for an emoji in each group name</label>
+      </section>
+
+      <section>
+        <h2>Apply and automate</h2>
+        <label class="check"><input id="collapseGroups" type="checkbox" /> Collapse groups after grouping</label>
+        <label class="check"><input id="restoreOrder" type="checkbox" /> Restore original tab order (grouping moves tabs to the end)</label>
+        <label class="check"><input id="dryRun" type="checkbox" /> Dry run: never apply, plan only</label>
+        <label class="check"><input id="autoGroup" type="checkbox" /> Group automatically on a timer</label>
+        <label>
+          <span>Every (minutes)</span>
+          <input id="autoGroupMinutes" type="number" min="1" max="240" style="max-width:140px" />
+        </label>
+      </section>
+
+      <div class="bar">
+        <button id="save" class="primary">Save</button>
+        <button id="reset">Reset to defaults</button>
+        <span id="saveResult" class="muted"></span>
+      </div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
